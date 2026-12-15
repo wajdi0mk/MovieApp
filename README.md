@@ -34,11 +34,20 @@ MovieApp/
 
 ## Run locally
 
+You need a free TMDB API key (https://www.themoviedb.org/settings/api).
+
 ```bash
 cd frontend
+cp .env.example .env     # then edit .env and set VITE_TMDB_API_KEY
 npm install
 npm run dev
 ```
+
+`.env` is git-ignored, so your key is not committed. If the key is missing, the Home page shows a message telling you to set `VITE_TMDB_API_KEY`. Restart the dev server after changing `.env`.
+
+### About the API key
+
+Vite inlines `VITE_*` variables into the JavaScript bundle. A key used by browser code stays visible to anyone who visits a deployed site (browser dev tools, network tab). Keeping it out of git only keeps it out of the repository. Hiding it completely would need a small server-side proxy that holds the key and forwards requests; this project does not include one.
 
 ## Author
 
