@@ -1,40 +1,38 @@
-# 🎬 MovieApp — Interactive Movie Discovery & Watchlist Web App
+# MovieApp
 
-![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/Type-Educative_Open_Source-10B981?style=for-the-badge)
+A React single-page app for browsing movies. It loads popular movies from The Movie Database (TMDB) API, lets you search by title, and keeps a favorites list in the browser.
 
-## 📖 Overview
+## What works
 
-**MovieApp** is a responsive React single-page application built with **Vite** for browsing, searching, and bookmarking movies. Designed as an educational frontend engineering project focusing on component architecture, state hooks, asynchronous API fetching, and responsive grid design.
+- **Home page:** loads popular movies from TMDB into a poster grid, with loading and error messages.
+- **Search:** search movies by title.
+- **Favorites:** toggle a heart on any movie card. Favorites are saved in `localStorage` and shown on a separate Favorites page.
+- **Routing:** two routes (Home and Favorites) with React Router.
 
----
+## Limits
 
-## ✨ Key Features
+- No genre filter, trending list, movie detail page or user accounts.
+- Favorites live only in the current browser.
+- No tests.
 
-- **Dynamic Movie Catalog:** Browse trending and popular titles in a responsive poster grid.
-- **Instant Search & Filtering:** Filter movies dynamically by title and genre.
-- **Favorites / Watchlist Management:** Save favorite movies using React state and local browser persistence.
-- **Fast Vite Bundling:** Instant Hot Module Replacement (HMR) and optimized production builds.
+## Stack
 
----
+React 19, Vite, React Router, plain CSS. Movie data comes from the TMDB API.
 
-## 🗂️ Project Structure
+## Structure
 
 ```text
 MovieApp/
 └── frontend/
-    ├── public/          # Static assets
-    ├── src/             # React components, pages, hooks, and styles
-    ├── index.html       # Entry HTML template
-    ├── package.json     # Dependencies & scripts
-    └── vite.config.js   # Vite bundler configuration
+    └── src/
+        ├── components/   # MovieCard, NavBar
+        ├── contexts/     # MovieContext (favorites state)
+        ├── pages/        # Home, Favorites
+        ├── services/     # TMDB API calls
+        └── css/
 ```
 
----
-
-## 🚀 Getting Started
+## Run locally
 
 ```bash
 cd frontend
@@ -42,8 +40,6 @@ npm install
 npm run dev
 ```
 
----
+## Author
 
-## 👨‍💻 Author
-
-**Wajdi** — [@wajdi0mk](https://github.com/wajdi0mk)
+Wajdi, [@wajdi0mk](https://github.com/wajdi0mk)
